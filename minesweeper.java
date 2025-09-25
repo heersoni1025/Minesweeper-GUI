@@ -78,14 +78,20 @@ public class Minesweeper extends JFrame {
                 });
                 b.addMouseListener(new MouseAdapter() {
                     public void mousePressed(MouseEvent e) {
-                        if (SwingUtilities.isRightMouseButton(e)) {
-                            JButton src = (JButton) e.getSource();
-                            int rr = (int) src.getClientProperty("r");
-                            int cc = (int) src.getClientProperty("c");
-                            toggleFlag(rr, cc);
-                        }
+                        JButton src = (JButton) e.getSource();
+                        int rr = (int) src.getClientProperty("r");
+                        int cc = (int) src.getClientProperty("c");
+                        boolean mac = System.getProperty("os.name").toLowerCase().contains("mac");
+                        boolean right = SwingUtilities.isRightMouseButton(e);
+                        boolean left = SwingUtilities.isLeftMouseButton(e);
+                        boolean flagClick = right
+                                || (mac && left && (e.isMetaDown() || e.isControlDown()))  // ⌘/⌃ + click on mac
+                                || (!mac && left && (e.isAltDown() || e.isControlDown())); // Alt/Ctrl + click on Windows/Linux
+                        if (flagClick) toggleFlag(rr, cc);
                     }
                 });
+
+
                 cells[r][c] = b;
                 grid.add(b);
             }
