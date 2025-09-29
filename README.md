@@ -8,7 +8,6 @@ An aesthetic, modern Java Minesweeper with themes, smooth UX, and first-click sa
 
 <img width="609" height="625" alt="Screenshot 2025-09-25 at 2 45 20 PM" src="https://github.com/user-attachments/assets/239436c4-832f-4323-b145-c0d2df9fb10a" />
 
-
 ---
 
 ## ✨ Features
